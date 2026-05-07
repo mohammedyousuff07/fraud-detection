@@ -1,0 +1,960 @@
+2026-05-06 19:27:28,585 - INFO - ======================================================================
+2026-05-06 19:27:28,586 - INFO - CAR INSURANCE FRAUD DETECTION - TRAINING PIPELINE
+2026-05-06 19:27:28,587 - INFO - ======================================================================
+2026-05-06 19:27:28,587 - INFO - 
+[STEP 1] Loading dataset...
+2026-05-06 19:27:28,739 - INFO - 
+Dataset Info:
+2026-05-06 19:27:28,740 - INFO -   - Columns: ['policy_id+1', 'policy_state', 'policy_deductible', 'policy_annual_premium', 'insured_age', 'incident_hour_of_the_day', 'incident_date', 'number_of_vehicles_involved', 'police_reported', 'witnesses', 'claim_amount', 'total_claim_amount', 'fraud_reported']
+2026-05-06 19:27:28,743 - INFO - 
+Missing Values:
+policy_id+1                    0
+policy_state                   0
+policy_deductible              0
+policy_annual_premium          0
+insured_age                    0
+incident_hour_of_the_day       0
+incident_date                  0
+number_of_vehicles_involved    0
+police_reported                0
+witnesses                      0
+claim_amount                   0
+total_claim_amount             0
+fraud_reported                 0
+dtype: int64
+2026-05-06 19:27:28,743 - INFO - 
+[STEP 2] Preprocessing data...
+2026-05-06 19:27:29,618 - INFO -   - Final shape: (30000, 15)
+2026-05-06 19:27:29,618 - INFO - 
+[STEP 3] Preparing features...
+2026-05-06 19:27:29,622 - INFO -   - Target distribution:
+2026-05-06 19:27:29,623 - INFO -     Legitimate (0): 26560 (88.5%)
+2026-05-06 19:27:29,623 - INFO -     Fraudulent (1): 3440 (11.5%)
+2026-05-06 19:27:29,623 - INFO - 
+[STEP 4] Splitting data...
+2026-05-06 19:27:29,643 - INFO -   - Training set: 21000 samples
+2026-05-06 19:27:29,643 - INFO -   - Test set: 9000 samples
+2026-05-06 19:27:29,643 - INFO - 
+[STEP 5] Applying SMOTE for class balancing...
+2026-05-06 19:27:29,698 - INFO -   - Original training distribution:
+2026-05-06 19:27:29,699 - INFO -     18592 legitimate, 2408 fraudulent
+2026-05-06 19:27:29,699 - INFO -   - Resampled training distribution:
+2026-05-06 19:27:29,699 - INFO -     18592 legitimate, 18592 fraudulent
+2026-05-06 19:27:29,699 - INFO - 
+[STEP 6] Scaling features...
+2026-05-06 19:27:29,721 - INFO - 
+[STEP 7] Training Logistic Regression model...
+2026-05-06 19:27:29,758 - INFO - 
+[STEP 8] Evaluating model...
+2026-05-06 19:27:29,769 - INFO - 
+  Accuracy: 0.6260
+2026-05-06 19:27:29,769 - INFO -   ROC-AUC Score: 0.5741
+2026-05-06 19:27:29,769 - INFO - 
+  Confusion Matrix:
+2026-05-06 19:27:29,769 - INFO -     True Negatives: 5179
+2026-05-06 19:27:29,769 - INFO -     False Positives: 2789
+2026-05-06 19:27:29,769 - INFO -     False Negatives: 577
+2026-05-06 19:27:29,769 - INFO -     True Positives: 455
+2026-05-06 19:27:29,770 - INFO - 
+  Classification Report:
+2026-05-06 19:27:29,779 - INFO - 
+              precision    recall  f1-score   support
+
+  Legitimate       0.90      0.65      0.75      7968
+  Fraudulent       0.14      0.44      0.21      1032
+
+    accuracy                           0.63      9000
+   macro avg       0.52      0.55      0.48      9000
+weighted avg       0.81      0.63      0.69      9000
+
+2026-05-06 19:27:29,779 - INFO - 
+[STEP 9] Saving model and artifacts...
+2026-05-06 19:27:29,786 - INFO -   - fraud_detection_model.pkl
+2026-05-06 19:27:29,786 - INFO -   - feature_names.pkl
+2026-05-06 19:27:29,786 - INFO -   - feature_scaler.pkl
+2026-05-06 19:27:29,787 - INFO - 
+[STEP 10] Analyzing feature importance...
+2026-05-06 19:27:29,790 - INFO - 
+Top 10 Most Important Features:
+2026-05-06 19:27:29,794 - INFO - 
+                    feature  coefficient
+               claim_amount     0.810720
+         total_claim_amount    -0.754149
+                  witnesses    -0.515572
+                       year    -0.430484
+number_of_vehicles_involved    -0.336081
+            police_reported    -0.240158
+                insured_age    -0.211607
+               policy_state    -0.164365
+                      month    -0.136163
+   incident_hour_of_the_day    -0.093012
+2026-05-06 19:27:29,794 - INFO - 
+======================================================================
+2026-05-06 19:27:29,795 - INFO - ======================================================================
+2026-05-06 19:27:29,795 - INFO - 
+Ready to use with Streamlit app!
+2026-05-06 19:27:29,796 - INFO - Run: python -m streamlit run app.py
+2026-05-06 19:30:45,682 - INFO - ======================================================================
+2026-05-06 19:30:45,683 - INFO - CAR INSURANCE FRAUD DETECTION - TRAINING PIPELINE
+2026-05-06 19:30:45,683 - INFO - ======================================================================
+2026-05-06 19:30:45,683 - INFO - 
+[STEP 1] Loading dataset...
+2026-05-06 19:30:45,730 - INFO - 
+Dataset Info:
+2026-05-06 19:30:45,731 - INFO -   - Columns: ['policy_id+1', 'policy_state', 'policy_deductible', 'policy_annual_premium', 'insured_age', 'incident_hour_of_the_day', 'incident_date', 'number_of_vehicles_involved', 'police_reported', 'witnesses', 'claim_amount', 'total_claim_amount', 'fraud_reported']
+2026-05-06 19:30:45,733 - INFO - 
+Missing Values:
+policy_id+1                    0
+policy_state                   0
+policy_deductible              0
+policy_annual_premium          0
+insured_age                    0
+incident_hour_of_the_day       0
+incident_date                  0
+number_of_vehicles_involved    0
+police_reported                0
+witnesses                      0
+claim_amount                   0
+total_claim_amount             0
+fraud_reported                 0
+dtype: int64
+2026-05-06 19:30:45,733 - INFO - 
+[STEP 2] Preprocessing data...
+2026-05-06 19:30:46,614 - INFO -   - Final shape: (30000, 15)
+2026-05-06 19:30:46,614 - INFO - 
+[STEP 3] Preparing features...
+2026-05-06 19:30:46,617 - INFO -   - Target distribution:
+2026-05-06 19:30:46,617 - INFO -     Legitimate (0): 26560 (88.5%)
+2026-05-06 19:30:46,617 - INFO -     Fraudulent (1): 3440 (11.5%)
+2026-05-06 19:30:46,618 - INFO - 
+[STEP 4] Splitting data...
+2026-05-06 19:30:46,632 - INFO -   - Training set: 21000 samples
+2026-05-06 19:30:46,632 - INFO -   - Test set: 9000 samples
+2026-05-06 19:30:46,633 - INFO - 
+[STEP 5] Applying SMOTE for class balancing...
+2026-05-06 19:30:46,669 - INFO -   - Original training distribution:
+2026-05-06 19:30:46,670 - INFO -     18592 legitimate, 2408 fraudulent
+2026-05-06 19:30:46,671 - INFO -   - Resampled training distribution:
+2026-05-06 19:30:46,672 - INFO -     18592 legitimate, 18592 fraudulent
+2026-05-06 19:30:46,673 - INFO - 
+[STEP 6] Scaling features...
+2026-05-06 19:30:46,695 - INFO - 
+[STEP 7] Training Logistic Regression model...
+2026-05-06 19:30:46,728 - INFO - 
+[STEP 8] Evaluating model...
+2026-05-06 19:30:46,735 - INFO - 
+  Accuracy: 0.6260
+2026-05-06 19:30:46,735 - INFO -   ROC-AUC Score: 0.5741
+2026-05-06 19:30:46,736 - INFO - 
+  Confusion Matrix:
+2026-05-06 19:30:46,736 - INFO -     True Negatives: 5179
+2026-05-06 19:30:46,736 - INFO -     False Positives: 2789
+2026-05-06 19:30:46,736 - INFO -     False Negatives: 577
+2026-05-06 19:30:46,736 - INFO -     True Positives: 455
+2026-05-06 19:30:46,737 - INFO - 
+  Classification Report:
+2026-05-06 19:30:46,744 - INFO - 
+              precision    recall  f1-score   support
+
+  Legitimate       0.90      0.65      0.75      7968
+  Fraudulent       0.14      0.44      0.21      1032
+
+    accuracy                           0.63      9000
+   macro avg       0.52      0.55      0.48      9000
+weighted avg       0.81      0.63      0.69      9000
+
+2026-05-06 19:30:46,745 - INFO - 
+[STEP 9] Saving model and artifacts...
+2026-05-06 19:30:46,750 - INFO -   - fraud_detection_model.pkl
+2026-05-06 19:30:46,750 - INFO -   - feature_names.pkl
+2026-05-06 19:30:46,750 - INFO -   - feature_scaler.pkl
+2026-05-06 19:30:46,751 - INFO - 
+[STEP 10] Analyzing feature importance...
+2026-05-06 19:30:46,752 - INFO - 
+Top 10 Most Important Features:
+2026-05-06 19:30:46,756 - INFO - 
+                    feature  coefficient
+               claim_amount     0.810720
+         total_claim_amount    -0.754149
+                  witnesses    -0.515572
+                       year    -0.430484
+number_of_vehicles_involved    -0.336081
+            police_reported    -0.240158
+                insured_age    -0.211607
+               policy_state    -0.164365
+                      month    -0.136163
+   incident_hour_of_the_day    -0.093012
+2026-05-06 19:30:46,757 - INFO - 
+======================================================================
+2026-05-06 19:30:46,759 - INFO - ======================================================================
+2026-05-06 19:30:46,759 - INFO - 
+Ready to use with Streamlit app!
+2026-05-06 19:30:46,759 - INFO - Run: python -m streamlit run app.py
+2026-05-06 19:57:44,980 - INFO - ======================================================================
+2026-05-06 19:57:44,981 - INFO - CAR INSURANCE FRAUD DETECTION - TRAINING PIPELINE
+2026-05-06 19:57:44,981 - INFO - ======================================================================
+2026-05-06 19:57:44,982 - INFO - 
+[STEP 1] Loading dataset...
+2026-05-06 19:57:45,163 - INFO - 
+Dataset Info:
+2026-05-06 19:57:45,164 - INFO -   - Columns: ['policy_id+1', 'policy_state', 'policy_deductible', 'policy_annual_premium', 'insured_age', 'incident_hour_of_the_day', 'incident_date', 'number_of_vehicles_involved', 'police_reported', 'witnesses', 'claim_amount', 'total_claim_amount', 'fraud_reported']
+2026-05-06 19:57:45,168 - INFO - 
+Missing Values:
+policy_id+1                    0
+policy_state                   0
+policy_deductible              0
+policy_annual_premium          0
+insured_age                    0
+incident_hour_of_the_day       0
+incident_date                  0
+number_of_vehicles_involved    0
+police_reported                0
+witnesses                      0
+claim_amount                   0
+total_claim_amount             0
+fraud_reported                 0
+dtype: int64
+2026-05-06 19:57:45,168 - INFO - 
+[STEP 2] Preprocessing data...
+2026-05-06 19:57:48,359 - INFO -   - Final shape: (30000, 15)
+2026-05-06 19:57:48,359 - INFO - 
+[STEP 3] Preparing features...
+2026-05-06 19:57:48,367 - INFO -   - Target distribution:
+2026-05-06 19:57:48,368 - INFO -     Legitimate (0): 26560 (88.5%)
+2026-05-06 19:57:48,369 - INFO -     Fraudulent (1): 3440 (11.5%)
+2026-05-06 19:57:48,370 - INFO - 
+[STEP 4] Splitting data...
+2026-05-06 19:57:48,415 - INFO -   - Training set: 21000 samples
+2026-05-06 19:57:48,415 - INFO -   - Test set: 9000 samples
+2026-05-06 19:57:48,416 - INFO - 
+[STEP 5] Applying SMOTE for class balancing...
+2026-05-06 19:57:48,514 - INFO -   - Original training distribution:
+2026-05-06 19:57:48,516 - INFO -     18592 legitimate, 2408 fraudulent
+2026-05-06 19:57:48,516 - INFO -   - Resampled training distribution:
+2026-05-06 19:57:48,517 - INFO -     18592 legitimate, 18592 fraudulent
+2026-05-06 19:57:48,518 - INFO - 
+[STEP 6] Scaling features...
+2026-05-06 19:57:48,572 - INFO - 
+[STEP 7] Training Logistic Regression model...
+2026-05-06 19:57:48,651 - INFO - 
+[STEP 8] Evaluating model...
+2026-05-06 19:57:48,678 - INFO - 
+  Accuracy: 0.6260
+2026-05-06 19:57:48,678 - INFO -   ROC-AUC Score: 0.5741
+2026-05-06 19:57:48,678 - INFO - 
+  Confusion Matrix:
+2026-05-06 19:57:48,679 - INFO -     True Negatives: 5179
+2026-05-06 19:57:48,679 - INFO -     False Positives: 2789
+2026-05-06 19:57:48,679 - INFO -     False Negatives: 577
+2026-05-06 19:57:48,680 - INFO -     True Positives: 455
+2026-05-06 19:57:48,681 - INFO - 
+  Classification Report:
+2026-05-06 19:57:48,708 - INFO - 
+              precision    recall  f1-score   support
+
+  Legitimate       0.90      0.65      0.75      7968
+  Fraudulent       0.14      0.44      0.21      1032
+
+    accuracy                           0.63      9000
+   macro avg       0.52      0.55      0.48      9000
+weighted avg       0.81      0.63      0.69      9000
+
+2026-05-06 19:57:48,709 - INFO - 
+[STEP 9] Saving model and artifacts...
+2026-05-06 19:57:48,720 - INFO -   - fraud_detection_model.pkl
+2026-05-06 19:57:48,721 - INFO -   - feature_names.pkl
+2026-05-06 19:57:48,721 - INFO -   - feature_scaler.pkl
+2026-05-06 19:57:48,721 - INFO - 
+[STEP 10] Analyzing feature importance...
+2026-05-06 19:57:48,725 - INFO - 
+Top 10 Most Important Features:
+2026-05-06 19:57:48,731 - INFO - 
+                    feature  coefficient
+               claim_amount     0.810720
+         total_claim_amount    -0.754149
+                  witnesses    -0.515572
+                       year    -0.430484
+number_of_vehicles_involved    -0.336081
+            police_reported    -0.240158
+                insured_age    -0.211607
+               policy_state    -0.164365
+                      month    -0.136163
+   incident_hour_of_the_day    -0.093012
+2026-05-06 19:57:48,732 - INFO - 
+======================================================================
+2026-05-06 19:57:48,734 - INFO - ======================================================================
+2026-05-06 19:57:48,734 - INFO - 
+Ready to use with Streamlit app!
+2026-05-06 19:57:48,735 - INFO - Run: python -m streamlit run app.py
+2026-05-06 22:24:34,048 - INFO - ======================================================================
+2026-05-06 22:24:34,049 - INFO - CAR INSURANCE FRAUD DETECTION - TRAINING PIPELINE
+2026-05-06 22:24:34,049 - INFO - ======================================================================
+2026-05-06 22:24:34,049 - INFO - 
+[STEP 1] Loading dataset...
+2026-05-06 22:24:34,140 - INFO - 
+Dataset Info:
+2026-05-06 22:24:34,140 - INFO -   - Columns: ['policy_id+1', 'policy_state', 'policy_deductible', 'policy_annual_premium', 'insured_age', 'incident_hour_of_the_day', 'incident_date', 'number_of_vehicles_involved', 'police_reported', 'witnesses', 'claim_amount', 'total_claim_amount', 'fraud_reported']
+2026-05-06 22:24:34,142 - INFO - 
+Missing Values:
+policy_id+1                    0
+policy_state                   0
+policy_deductible              0
+policy_annual_premium          0
+insured_age                    0
+incident_hour_of_the_day       0
+incident_date                  0
+number_of_vehicles_involved    0
+police_reported                0
+witnesses                      0
+claim_amount                   0
+total_claim_amount             0
+fraud_reported                 0
+dtype: int64
+2026-05-06 22:24:34,142 - INFO - 
+[STEP 2] Preprocessing data...
+2026-05-06 22:24:34,788 - INFO -   - Final shape: (30000, 15)
+2026-05-06 22:24:34,789 - INFO - 
+[STEP 3] Preparing features...
+2026-05-06 22:24:34,792 - INFO -   - Target distribution:
+2026-05-06 22:24:34,792 - INFO -     Legitimate (0): 26560 (88.5%)
+2026-05-06 22:24:34,792 - INFO -     Fraudulent (1): 3440 (11.5%)
+2026-05-06 22:24:34,793 - INFO - 
+[STEP 4] Splitting data...
+2026-05-06 22:24:34,806 - INFO -   - Training set: 21000 samples
+2026-05-06 22:24:34,806 - INFO -   - Test set: 9000 samples
+2026-05-06 22:24:34,806 - INFO - 
+[STEP 5] Applying SMOTE for class balancing...
+2026-05-06 22:24:34,837 - INFO -   - Original training distribution:
+2026-05-06 22:24:34,837 - INFO -     18592 legitimate, 2408 fraudulent
+2026-05-06 22:24:34,837 - INFO -   - Resampled training distribution:
+2026-05-06 22:24:34,838 - INFO -     18592 legitimate, 18592 fraudulent
+2026-05-06 22:24:34,838 - INFO - 
+[STEP 6] Scaling features...
+2026-05-06 22:24:34,854 - INFO - 
+[STEP 7] Training Logistic Regression model...
+2026-05-06 22:24:34,881 - INFO - 
+[STEP 8] Evaluating model...
+2026-05-06 22:24:34,889 - INFO - 
+  Accuracy: 0.6260
+2026-05-06 22:24:34,889 - INFO -   ROC-AUC Score: 0.5741
+2026-05-06 22:24:34,890 - INFO - 
+  Confusion Matrix:
+2026-05-06 22:24:34,890 - INFO -     True Negatives: 5179
+2026-05-06 22:24:34,890 - INFO -     False Positives: 2789
+2026-05-06 22:24:34,890 - INFO -     False Negatives: 577
+2026-05-06 22:24:34,890 - INFO -     True Positives: 455
+2026-05-06 22:24:34,890 - INFO - 
+  Classification Report:
+2026-05-06 22:24:34,896 - INFO - 
+              precision    recall  f1-score   support
+
+  Legitimate       0.90      0.65      0.75      7968
+  Fraudulent       0.14      0.44      0.21      1032
+
+    accuracy                           0.63      9000
+   macro avg       0.52      0.55      0.48      9000
+weighted avg       0.81      0.63      0.69      9000
+
+2026-05-06 22:24:34,896 - INFO - 
+[STEP 9] Saving model and artifacts...
+2026-05-06 22:24:34,903 - INFO -   - fraud_detection_model.pkl
+2026-05-06 22:24:34,903 - INFO -   - feature_names.pkl
+2026-05-06 22:24:34,903 - INFO -   - feature_scaler.pkl
+2026-05-06 22:24:34,903 - INFO - 
+[STEP 10] Analyzing feature importance...
+2026-05-06 22:24:34,904 - INFO - 
+Top 10 Most Important Features:
+2026-05-06 22:24:34,906 - INFO - 
+                    feature  coefficient
+               claim_amount     0.810720
+         total_claim_amount    -0.754149
+                  witnesses    -0.515572
+                       year    -0.430484
+number_of_vehicles_involved    -0.336081
+            police_reported    -0.240158
+                insured_age    -0.211607
+               policy_state    -0.164365
+                      month    -0.136163
+   incident_hour_of_the_day    -0.093012
+2026-05-06 22:24:34,906 - INFO - 
+======================================================================
+2026-05-06 22:24:34,908 - INFO - ======================================================================
+2026-05-06 22:24:34,908 - INFO - 
+Ready to use with Streamlit app!
+2026-05-06 22:24:34,908 - INFO - Run: python -m streamlit run app.py
+2026-05-06 22:30:15,782 - INFO - ======================================================================
+2026-05-06 22:30:15,782 - INFO - CAR INSURANCE FRAUD DETECTION - TRAINING PIPELINE
+2026-05-06 22:30:15,783 - INFO - ======================================================================
+2026-05-06 22:30:15,783 - INFO - 
+[STEP 1] Loading dataset...
+2026-05-06 22:30:15,839 - INFO - 
+Dataset Info:
+2026-05-06 22:30:15,839 - INFO -   - Columns: ['policy_id+1', 'policy_state', 'policy_deductible', 'policy_annual_premium', 'insured_age', 'incident_hour_of_the_day', 'incident_date', 'number_of_vehicles_involved', 'police_reported', 'witnesses', 'claim_amount', 'total_claim_amount', 'fraud_reported']
+2026-05-06 22:30:15,844 - INFO - 
+Missing Values:
+policy_id+1                    0
+policy_state                   0
+policy_deductible              0
+policy_annual_premium          0
+insured_age                    0
+incident_hour_of_the_day       0
+incident_date                  0
+number_of_vehicles_involved    0
+police_reported                0
+witnesses                      0
+claim_amount                   0
+total_claim_amount             0
+fraud_reported                 0
+dtype: int64
+2026-05-06 22:30:15,844 - INFO - 
+[STEP 2] Preprocessing data...
+2026-05-06 22:30:16,575 - INFO -   - Final shape: (30000, 15)
+2026-05-06 22:30:16,576 - INFO - 
+[STEP 3] Preparing features...
+2026-05-06 22:30:16,578 - INFO -   - Target distribution:
+2026-05-06 22:30:16,579 - INFO -     Legitimate (0): 26560 (88.5%)
+2026-05-06 22:30:16,579 - INFO -     Fraudulent (1): 3440 (11.5%)
+2026-05-06 22:30:16,580 - INFO - 
+[STEP 4] Splitting data...
+2026-05-06 22:30:16,601 - INFO -   - Training set: 21000 samples
+2026-05-06 22:30:16,602 - INFO -   - Test set: 9000 samples
+2026-05-06 22:30:16,602 - INFO - 
+[STEP 5] Applying SMOTE for class balancing...
+2026-05-06 22:30:16,643 - INFO -   - Original training distribution:
+2026-05-06 22:30:16,643 - INFO -     18592 legitimate, 2408 fraudulent
+2026-05-06 22:30:16,643 - INFO -   - Resampled training distribution:
+2026-05-06 22:30:16,644 - INFO -     18592 legitimate, 18592 fraudulent
+2026-05-06 22:30:16,644 - INFO - 
+[STEP 6] Scaling features...
+2026-05-06 22:30:16,664 - INFO - 
+[STEP 7] Training Logistic Regression model...
+2026-05-06 22:30:16,710 - INFO - 
+[STEP 8] Evaluating model...
+2026-05-06 22:30:16,722 - INFO - 
+  Accuracy: 0.6260
+2026-05-06 22:30:16,722 - INFO -   ROC-AUC Score: 0.5741
+2026-05-06 22:30:16,723 - INFO - 
+  Confusion Matrix:
+2026-05-06 22:30:16,723 - INFO -     True Negatives: 5179
+2026-05-06 22:30:16,723 - INFO -     False Positives: 2789
+2026-05-06 22:30:16,723 - INFO -     False Negatives: 577
+2026-05-06 22:30:16,723 - INFO -     True Positives: 455
+2026-05-06 22:30:16,723 - INFO - 
+  Classification Report:
+2026-05-06 22:30:16,730 - INFO - 
+              precision    recall  f1-score   support
+
+  Legitimate       0.90      0.65      0.75      7968
+  Fraudulent       0.14      0.44      0.21      1032
+
+    accuracy                           0.63      9000
+   macro avg       0.52      0.55      0.48      9000
+weighted avg       0.81      0.63      0.69      9000
+
+2026-05-06 22:30:16,730 - INFO - 
+[STEP 9] Saving model and artifacts...
+2026-05-06 22:30:16,738 - INFO -   - fraud_detection_model.pkl
+2026-05-06 22:30:16,738 - INFO -   - feature_names.pkl
+2026-05-06 22:30:16,739 - INFO -   - feature_scaler.pkl
+2026-05-06 22:30:16,739 - INFO - 
+[STEP 10] Analyzing feature importance...
+2026-05-06 22:30:16,741 - INFO - 
+Top 10 Most Important Features:
+2026-05-06 22:30:16,743 - INFO - 
+                    feature  coefficient
+               claim_amount     0.810720
+         total_claim_amount    -0.754149
+                  witnesses    -0.515572
+                       year    -0.430484
+number_of_vehicles_involved    -0.336081
+            police_reported    -0.240158
+                insured_age    -0.211607
+               policy_state    -0.164365
+                      month    -0.136163
+   incident_hour_of_the_day    -0.093012
+2026-05-06 22:30:16,743 - INFO - 
+======================================================================
+2026-05-06 22:30:16,745 - INFO - ======================================================================
+2026-05-06 22:30:16,746 - INFO - 
+Ready to use with Streamlit app!
+2026-05-06 22:30:16,746 - INFO - Run: python -m streamlit run app.py
+2026-05-06 22:33:46,898 - INFO - ======================================================================
+2026-05-06 22:33:46,899 - INFO - CAR INSURANCE FRAUD DETECTION - TRAINING PIPELINE
+2026-05-06 22:33:46,899 - INFO - ======================================================================
+2026-05-06 22:33:46,899 - INFO - 
+[STEP 1] Loading dataset...
+2026-05-06 22:33:46,980 - INFO - 
+Dataset Info:
+2026-05-06 22:33:46,980 - INFO -   - Columns: ['policy_id+1', 'policy_state', 'policy_deductible', 'policy_annual_premium', 'insured_age', 'incident_hour_of_the_day', 'incident_date', 'number_of_vehicles_involved', 'police_reported', 'witnesses', 'claim_amount', 'total_claim_amount', 'fraud_reported']
+2026-05-06 22:33:46,983 - INFO - 
+Missing Values:
+policy_id+1                    0
+policy_state                   0
+policy_deductible              0
+policy_annual_premium          0
+insured_age                    0
+incident_hour_of_the_day       0
+incident_date                  0
+number_of_vehicles_involved    0
+police_reported                0
+witnesses                      0
+claim_amount                   0
+total_claim_amount             0
+fraud_reported                 0
+dtype: int64
+2026-05-06 22:33:46,983 - INFO - 
+[STEP 2] Preprocessing data...
+2026-05-06 22:33:47,690 - INFO -   - Final shape: (30000, 15)
+2026-05-06 22:33:47,690 - INFO - 
+[STEP 3] Preparing features...
+2026-05-06 22:33:47,693 - INFO -   - Target distribution:
+2026-05-06 22:33:47,693 - INFO -     Legitimate (0): 26560 (88.5%)
+2026-05-06 22:33:47,694 - INFO -     Fraudulent (1): 3440 (11.5%)
+2026-05-06 22:33:47,694 - INFO - 
+[STEP 4] Splitting data...
+2026-05-06 22:33:47,712 - INFO -   - Training set: 21000 samples
+2026-05-06 22:33:47,712 - INFO -   - Test set: 9000 samples
+2026-05-06 22:33:47,712 - INFO - 
+[STEP 5] Applying SMOTE for class balancing...
+2026-05-06 22:33:47,750 - INFO -   - Original training distribution:
+2026-05-06 22:33:47,751 - INFO -     18592 legitimate, 2408 fraudulent
+2026-05-06 22:33:47,752 - INFO -   - Resampled training distribution:
+2026-05-06 22:33:47,752 - INFO -     18592 legitimate, 18592 fraudulent
+2026-05-06 22:33:47,753 - INFO - 
+[STEP 6] Scaling features...
+2026-05-06 22:33:47,771 - INFO - 
+[STEP 7] Training Logistic Regression model...
+2026-05-06 22:33:47,809 - INFO - 
+[STEP 8] Evaluating model...
+2026-05-06 22:33:47,822 - INFO - 
+  Accuracy: 0.6260
+2026-05-06 22:33:47,823 - INFO -   ROC-AUC Score: 0.5741
+2026-05-06 22:33:47,823 - INFO - 
+  Confusion Matrix:
+2026-05-06 22:33:47,823 - INFO -     True Negatives: 5179
+2026-05-06 22:33:47,823 - INFO -     False Positives: 2789
+2026-05-06 22:33:47,823 - INFO -     False Negatives: 577
+2026-05-06 22:33:47,824 - INFO -     True Positives: 455
+2026-05-06 22:33:47,824 - INFO - 
+  Classification Report:
+2026-05-06 22:33:47,831 - INFO - 
+              precision    recall  f1-score   support
+
+  Legitimate       0.90      0.65      0.75      7968
+  Fraudulent       0.14      0.44      0.21      1032
+
+    accuracy                           0.63      9000
+   macro avg       0.52      0.55      0.48      9000
+weighted avg       0.81      0.63      0.69      9000
+
+2026-05-06 22:33:47,832 - INFO - 
+[STEP 9] Saving model and artifacts...
+2026-05-06 22:33:47,839 - INFO -   - fraud_detection_model.pkl
+2026-05-06 22:33:47,839 - INFO -   - feature_names.pkl
+2026-05-06 22:33:47,839 - INFO -   - feature_scaler.pkl
+2026-05-06 22:33:47,839 - INFO - 
+[STEP 10] Analyzing feature importance...
+2026-05-06 22:33:47,841 - INFO - 
+Top 10 Most Important Features:
+2026-05-06 22:33:47,844 - INFO - 
+                    feature  coefficient
+               claim_amount     0.810720
+         total_claim_amount    -0.754149
+                  witnesses    -0.515572
+                       year    -0.430484
+number_of_vehicles_involved    -0.336081
+            police_reported    -0.240158
+                insured_age    -0.211607
+               policy_state    -0.164365
+                      month    -0.136163
+   incident_hour_of_the_day    -0.093012
+2026-05-06 22:33:47,844 - INFO - 
+======================================================================
+2026-05-06 22:33:47,845 - INFO - ======================================================================
+2026-05-06 22:33:47,846 - INFO - 
+Ready to use with Streamlit app!
+2026-05-06 22:33:47,846 - INFO - Run: python -m streamlit run app.py
+2026-05-06 22:37:54,005 - INFO - ======================================================================
+2026-05-06 22:37:54,006 - INFO - CAR INSURANCE FRAUD DETECTION - TRAINING PIPELINE
+2026-05-06 22:37:54,006 - INFO - ======================================================================
+2026-05-06 22:37:54,006 - INFO - 
+[STEP 1] Loading dataset...
+2026-05-06 22:37:54,055 - INFO - 
+Dataset Info:
+2026-05-06 22:37:54,056 - INFO -   - Columns: ['policy_id+1', 'policy_state', 'policy_deductible', 'policy_annual_premium', 'insured_age', 'incident_hour_of_the_day', 'incident_date', 'number_of_vehicles_involved', 'police_reported', 'witnesses', 'claim_amount', 'total_claim_amount', 'fraud_reported']
+2026-05-06 22:37:54,058 - INFO - 
+Missing Values:
+policy_id+1                    0
+policy_state                   0
+policy_deductible              0
+policy_annual_premium          0
+insured_age                    0
+incident_hour_of_the_day       0
+incident_date                  0
+number_of_vehicles_involved    0
+police_reported                0
+witnesses                      0
+claim_amount                   0
+total_claim_amount             0
+fraud_reported                 0
+dtype: int64
+2026-05-06 22:37:54,058 - INFO - 
+[STEP 2] Preprocessing data...
+2026-05-06 22:37:54,755 - INFO -   - Final shape: (30000, 15)
+2026-05-06 22:37:54,755 - INFO - 
+[STEP 3] Preparing features...
+2026-05-06 22:37:54,758 - INFO -   - Target distribution:
+2026-05-06 22:37:54,758 - INFO -     Legitimate (0): 26560 (88.5%)
+2026-05-06 22:37:54,759 - INFO -     Fraudulent (1): 3440 (11.5%)
+2026-05-06 22:37:54,759 - INFO - 
+[STEP 4] Splitting data...
+2026-05-06 22:37:54,777 - INFO -   - Training set: 21000 samples
+2026-05-06 22:37:54,777 - INFO -   - Test set: 9000 samples
+2026-05-06 22:37:54,777 - INFO - 
+[STEP 5] Applying SMOTE for class balancing...
+2026-05-06 22:37:54,816 - INFO -   - Original training distribution:
+2026-05-06 22:37:54,817 - INFO -     18592 legitimate, 2408 fraudulent
+2026-05-06 22:37:54,817 - INFO -   - Resampled training distribution:
+2026-05-06 22:37:54,818 - INFO -     18592 legitimate, 18592 fraudulent
+2026-05-06 22:37:54,818 - INFO - 
+[STEP 6] Scaling features...
+2026-05-06 22:37:54,835 - INFO - 
+[STEP 7] Training Logistic Regression model...
+2026-05-06 22:37:54,870 - INFO - 
+[STEP 8] Evaluating model...
+2026-05-06 22:37:54,878 - INFO - 
+  Accuracy: 0.6260
+2026-05-06 22:37:54,879 - INFO -   ROC-AUC Score: 0.5741
+2026-05-06 22:37:54,879 - INFO - 
+  Confusion Matrix:
+2026-05-06 22:37:54,879 - INFO -     True Negatives: 5179
+2026-05-06 22:37:54,879 - INFO -     False Positives: 2789
+2026-05-06 22:37:54,879 - INFO -     False Negatives: 577
+2026-05-06 22:37:54,879 - INFO -     True Positives: 455
+2026-05-06 22:37:54,879 - INFO - 
+  Classification Report:
+2026-05-06 22:37:54,889 - INFO - 
+              precision    recall  f1-score   support
+
+  Legitimate       0.90      0.65      0.75      7968
+  Fraudulent       0.14      0.44      0.21      1032
+
+    accuracy                           0.63      9000
+   macro avg       0.52      0.55      0.48      9000
+weighted avg       0.81      0.63      0.69      9000
+
+2026-05-06 22:37:54,889 - INFO - 
+[STEP 9] Saving model and artifacts...
+2026-05-06 22:37:54,895 - INFO -   - fraud_detection_model.pkl
+2026-05-06 22:37:54,895 - INFO -   - feature_names.pkl
+2026-05-06 22:37:54,895 - INFO -   - feature_scaler.pkl
+2026-05-06 22:37:54,895 - INFO - 
+[STEP 10] Analyzing feature importance...
+2026-05-06 22:37:54,897 - INFO - 
+Top 10 Most Important Features:
+2026-05-06 22:37:54,901 - INFO - 
+                    feature  coefficient
+               claim_amount     0.810720
+         total_claim_amount    -0.754149
+                  witnesses    -0.515572
+                       year    -0.430484
+number_of_vehicles_involved    -0.336081
+            police_reported    -0.240158
+                insured_age    -0.211607
+               policy_state    -0.164365
+                      month    -0.136163
+   incident_hour_of_the_day    -0.093012
+2026-05-06 22:37:54,901 - INFO - 
+======================================================================
+2026-05-06 22:37:54,904 - INFO - ======================================================================
+2026-05-06 22:37:54,904 - INFO - 
+Ready to use with Streamlit app!
+2026-05-06 22:37:54,904 - INFO - Run: python -m streamlit run app.py
+2026-05-06 22:41:09,501 - INFO - ======================================================================
+2026-05-06 22:41:09,502 - INFO - CAR INSURANCE FRAUD DETECTION - TRAINING PIPELINE
+2026-05-06 22:41:09,502 - INFO - ======================================================================
+2026-05-06 22:41:09,502 - INFO - 
+[STEP 1] Loading dataset...
+2026-05-06 22:41:09,558 - INFO - 
+Dataset Info:
+2026-05-06 22:41:09,558 - INFO -   - Columns: ['policy_id+1', 'policy_state', 'policy_deductible', 'policy_annual_premium', 'insured_age', 'incident_hour_of_the_day', 'incident_date', 'number_of_vehicles_involved', 'police_reported', 'witnesses', 'claim_amount', 'total_claim_amount', 'fraud_reported']
+2026-05-06 22:41:09,560 - INFO - 
+Missing Values:
+policy_id+1                    0
+policy_state                   0
+policy_deductible              0
+policy_annual_premium          0
+insured_age                    0
+incident_hour_of_the_day       0
+incident_date                  0
+number_of_vehicles_involved    0
+police_reported                0
+witnesses                      0
+claim_amount                   0
+total_claim_amount             0
+fraud_reported                 0
+dtype: int64
+2026-05-06 22:41:09,561 - INFO - 
+[STEP 2] Preprocessing data...
+2026-05-06 22:41:10,294 - INFO -   - Final shape: (30000, 15)
+2026-05-06 22:41:10,294 - INFO - 
+[STEP 3] Preparing features...
+2026-05-06 22:41:10,297 - INFO -   - Target distribution:
+2026-05-06 22:41:10,297 - INFO -     Legitimate (0): 26560 (88.5%)
+2026-05-06 22:41:10,298 - INFO -     Fraudulent (1): 3440 (11.5%)
+2026-05-06 22:41:10,298 - INFO - 
+[STEP 4] Splitting data...
+2026-05-06 22:41:10,315 - INFO -   - Training set: 21000 samples
+2026-05-06 22:41:10,315 - INFO -   - Test set: 9000 samples
+2026-05-06 22:41:10,315 - INFO - 
+[STEP 5] Applying SMOTE for class balancing...
+2026-05-06 22:41:10,351 - INFO -   - Original training distribution:
+2026-05-06 22:41:10,351 - INFO -     18592 legitimate, 2408 fraudulent
+2026-05-06 22:41:10,351 - INFO -   - Resampled training distribution:
+2026-05-06 22:41:10,352 - INFO -     18592 legitimate, 18592 fraudulent
+2026-05-06 22:41:10,352 - INFO - 
+[STEP 6] Scaling features...
+2026-05-06 22:41:10,370 - INFO - 
+[STEP 7] Training Logistic Regression model...
+2026-05-06 22:41:10,406 - INFO - 
+[STEP 8] Evaluating model...
+2026-05-06 22:41:10,415 - INFO - 
+  Accuracy: 0.6260
+2026-05-06 22:41:10,416 - INFO -   ROC-AUC Score: 0.5741
+2026-05-06 22:41:10,416 - INFO - 
+  Confusion Matrix:
+2026-05-06 22:41:10,416 - INFO -     True Negatives: 5179
+2026-05-06 22:41:10,416 - INFO -     False Positives: 2789
+2026-05-06 22:41:10,416 - INFO -     False Negatives: 577
+2026-05-06 22:41:10,417 - INFO -     True Positives: 455
+2026-05-06 22:41:10,417 - INFO - 
+  Classification Report:
+2026-05-06 22:41:10,425 - INFO - 
+              precision    recall  f1-score   support
+
+  Legitimate       0.90      0.65      0.75      7968
+  Fraudulent       0.14      0.44      0.21      1032
+
+    accuracy                           0.63      9000
+   macro avg       0.52      0.55      0.48      9000
+weighted avg       0.81      0.63      0.69      9000
+
+2026-05-06 22:41:10,425 - INFO - 
+[STEP 9] Saving model and artifacts...
+2026-05-06 22:41:10,430 - INFO -   - fraud_detection_model.pkl
+2026-05-06 22:41:10,430 - INFO -   - feature_names.pkl
+2026-05-06 22:41:10,431 - INFO -   - feature_scaler.pkl
+2026-05-06 22:41:10,431 - INFO - 
+[STEP 10] Analyzing feature importance...
+2026-05-06 22:41:10,433 - INFO - 
+Top 10 Most Important Features:
+2026-05-06 22:41:10,437 - INFO - 
+                    feature  coefficient
+               claim_amount     0.810720
+         total_claim_amount    -0.754149
+                  witnesses    -0.515572
+                       year    -0.430484
+number_of_vehicles_involved    -0.336081
+            police_reported    -0.240158
+                insured_age    -0.211607
+               policy_state    -0.164365
+                      month    -0.136163
+   incident_hour_of_the_day    -0.093012
+2026-05-06 22:41:10,437 - INFO - 
+======================================================================
+2026-05-06 22:41:10,439 - INFO - ======================================================================
+2026-05-06 22:41:10,439 - INFO - 
+Ready to use with Streamlit app!
+2026-05-06 22:41:10,439 - INFO - Run: python -m streamlit run app.py
+2026-05-06 22:42:48,504 - INFO - ======================================================================
+2026-05-06 22:42:48,505 - INFO - CAR INSURANCE FRAUD DETECTION - TRAINING PIPELINE
+2026-05-06 22:42:48,505 - INFO - ======================================================================
+2026-05-06 22:42:48,505 - INFO - 
+[STEP 1] Loading dataset...
+2026-05-06 22:42:48,556 - INFO - 
+Dataset Info:
+2026-05-06 22:42:48,556 - INFO -   - Columns: ['policy_id+1', 'policy_state', 'policy_deductible', 'policy_annual_premium', 'insured_age', 'incident_hour_of_the_day', 'incident_date', 'number_of_vehicles_involved', 'police_reported', 'witnesses', 'claim_amount', 'total_claim_amount', 'fraud_reported']
+2026-05-06 22:42:48,558 - INFO - 
+Missing Values:
+policy_id+1                    0
+policy_state                   0
+policy_deductible              0
+policy_annual_premium          0
+insured_age                    0
+incident_hour_of_the_day       0
+incident_date                  0
+number_of_vehicles_involved    0
+police_reported                0
+witnesses                      0
+claim_amount                   0
+total_claim_amount             0
+fraud_reported                 0
+dtype: int64
+2026-05-06 22:42:48,559 - INFO - 
+[STEP 2] Preprocessing data...
+2026-05-06 22:42:49,212 - INFO -   - Final shape: (30000, 15)
+2026-05-06 22:42:49,213 - INFO - 
+[STEP 3] Preparing features...
+2026-05-06 22:42:49,215 - INFO -   - Target distribution:
+2026-05-06 22:42:49,215 - INFO -     Legitimate (0): 26560 (88.5%)
+2026-05-06 22:42:49,216 - INFO -     Fraudulent (1): 3440 (11.5%)
+2026-05-06 22:42:49,216 - INFO - 
+[STEP 4] Splitting data...
+2026-05-06 22:42:49,230 - INFO -   - Training set: 21000 samples
+2026-05-06 22:42:49,231 - INFO -   - Test set: 9000 samples
+2026-05-06 22:42:49,231 - INFO - 
+[STEP 5] Applying SMOTE for class balancing...
+2026-05-06 22:42:49,263 - INFO -   - Original training distribution:
+2026-05-06 22:42:49,263 - INFO -     18592 legitimate, 2408 fraudulent
+2026-05-06 22:42:49,263 - INFO -   - Resampled training distribution:
+2026-05-06 22:42:49,264 - INFO -     18592 legitimate, 18592 fraudulent
+2026-05-06 22:42:49,264 - INFO - 
+[STEP 6] Scaling features...
+2026-05-06 22:42:49,279 - INFO - 
+[STEP 7] Training Logistic Regression model...
+2026-05-06 22:42:49,309 - INFO - 
+[STEP 8] Evaluating model...
+2026-05-06 22:42:49,318 - INFO - 
+  Accuracy: 0.6260
+2026-05-06 22:42:49,319 - INFO -   ROC-AUC Score: 0.5741
+2026-05-06 22:42:49,319 - INFO - 
+  Confusion Matrix:
+2026-05-06 22:42:49,319 - INFO -     True Negatives: 5179
+2026-05-06 22:42:49,319 - INFO -     False Positives: 2789
+2026-05-06 22:42:49,319 - INFO -     False Negatives: 577
+2026-05-06 22:42:49,319 - INFO -     True Positives: 455
+2026-05-06 22:42:49,319 - INFO - 
+  Classification Report:
+2026-05-06 22:42:49,327 - INFO - 
+              precision    recall  f1-score   support
+
+  Legitimate       0.90      0.65      0.75      7968
+  Fraudulent       0.14      0.44      0.21      1032
+
+    accuracy                           0.63      9000
+   macro avg       0.52      0.55      0.48      9000
+weighted avg       0.81      0.63      0.69      9000
+
+2026-05-06 22:42:49,327 - INFO - 
+[STEP 9] Saving model and artifacts...
+2026-05-06 22:42:49,331 - INFO -   - fraud_detection_model.pkl
+2026-05-06 22:42:49,331 - INFO -   - feature_names.pkl
+2026-05-06 22:42:49,331 - INFO -   - feature_scaler.pkl
+2026-05-06 22:42:49,332 - INFO - 
+[STEP 10] Analyzing feature importance...
+2026-05-06 22:42:49,333 - INFO - 
+Top 10 Most Important Features:
+2026-05-06 22:42:49,336 - INFO - 
+                    feature  coefficient
+               claim_amount     0.810720
+         total_claim_amount    -0.754149
+                  witnesses    -0.515572
+                       year    -0.430484
+number_of_vehicles_involved    -0.336081
+            police_reported    -0.240158
+                insured_age    -0.211607
+               policy_state    -0.164365
+                      month    -0.136163
+   incident_hour_of_the_day    -0.093012
+2026-05-06 22:42:49,337 - INFO - 
+======================================================================
+2026-05-06 22:42:49,338 - INFO - ======================================================================
+2026-05-06 22:42:49,338 - INFO - 
+Ready to use with Streamlit app!
+2026-05-06 22:42:49,338 - INFO - Run: python -m streamlit run app.py
+2026-05-06 23:04:13,402 - INFO - ======================================================================
+2026-05-06 23:04:13,403 - INFO - CAR INSURANCE FRAUD DETECTION - TRAINING PIPELINE
+2026-05-06 23:04:13,403 - INFO - ======================================================================
+2026-05-06 23:04:13,403 - INFO - 
+[STEP 1] Loading dataset...
+2026-05-06 23:04:13,468 - INFO - 
+Dataset Info:
+2026-05-06 23:04:13,469 - INFO -   - Columns: ['policy_id+1', 'policy_state', 'policy_deductible', 'policy_annual_premium', 'insured_age', 'incident_hour_of_the_day', 'incident_date', 'number_of_vehicles_involved', 'police_reported', 'witnesses', 'claim_amount', 'total_claim_amount', 'fraud_reported']
+2026-05-06 23:04:13,471 - INFO - 
+Missing Values:
+policy_id+1                    0
+policy_state                   0
+policy_deductible              0
+policy_annual_premium          0
+insured_age                    0
+incident_hour_of_the_day       0
+incident_date                  0
+number_of_vehicles_involved    0
+police_reported                0
+witnesses                      0
+claim_amount                   0
+total_claim_amount             0
+fraud_reported                 0
+dtype: int64
+2026-05-06 23:04:13,471 - INFO - 
+[STEP 2] Preprocessing data...
+2026-05-06 23:04:14,152 - INFO -   - Final shape: (30000, 15)
+2026-05-06 23:04:14,152 - INFO - 
+[STEP 3] Preparing features...
+2026-05-06 23:04:14,155 - INFO -   - Target distribution:
+2026-05-06 23:04:14,156 - INFO -     Legitimate (0): 26560 (88.5%)
+2026-05-06 23:04:14,156 - INFO -     Fraudulent (1): 3440 (11.5%)
+2026-05-06 23:04:14,156 - INFO - 
+[STEP 4] Splitting data...
+2026-05-06 23:04:14,178 - INFO -   - Training set: 21000 samples
+2026-05-06 23:04:14,178 - INFO -   - Test set: 9000 samples
+2026-05-06 23:04:14,178 - INFO - 
+[STEP 5] Applying SMOTE for class balancing...
+2026-05-06 23:04:14,216 - INFO -   - Original training distribution:
+2026-05-06 23:04:14,216 - INFO -     18592 legitimate, 2408 fraudulent
+2026-05-06 23:04:14,216 - INFO -   - Resampled training distribution:
+2026-05-06 23:04:14,217 - INFO -     18592 legitimate, 18592 fraudulent
+2026-05-06 23:04:14,217 - INFO - 
+[STEP 6] Scaling features...
+2026-05-06 23:04:14,233 - INFO - 
+[STEP 7] Training Logistic Regression model...
+2026-05-06 23:04:14,272 - INFO - 
+[STEP 8] Evaluating model...
+2026-05-06 23:04:14,281 - INFO - 
+  Accuracy: 0.6260
+2026-05-06 23:04:14,281 - INFO -   ROC-AUC Score: 0.5741
+2026-05-06 23:04:14,281 - INFO - 
+  Confusion Matrix:
+2026-05-06 23:04:14,281 - INFO -     True Negatives: 5179
+2026-05-06 23:04:14,281 - INFO -     False Positives: 2789
+2026-05-06 23:04:14,282 - INFO -     False Negatives: 577
+2026-05-06 23:04:14,282 - INFO -     True Positives: 455
+2026-05-06 23:04:14,282 - INFO - 
+  Classification Report:
+2026-05-06 23:04:14,291 - INFO - 
+              precision    recall  f1-score   support
+
+  Legitimate       0.90      0.65      0.75      7968
+  Fraudulent       0.14      0.44      0.21      1032
+
+    accuracy                           0.63      9000
+   macro avg       0.52      0.55      0.48      9000
+weighted avg       0.81      0.63      0.69      9000
+
+2026-05-06 23:04:14,291 - INFO - 
+[STEP 9] Saving model and artifacts...
+2026-05-06 23:04:14,296 - INFO -   - fraud_detection_model.pkl
+2026-05-06 23:04:14,296 - INFO -   - feature_names.pkl
+2026-05-06 23:04:14,296 - INFO -   - feature_scaler.pkl
+2026-05-06 23:04:14,296 - INFO - 
+[STEP 10] Analyzing feature importance...
+2026-05-06 23:04:14,298 - INFO - 
+Top 10 Most Important Features:
+2026-05-06 23:04:14,302 - INFO - 
+                    feature  coefficient
+               claim_amount     0.810720
+         total_claim_amount    -0.754149
+                  witnesses    -0.515572
+                       year    -0.430484
+number_of_vehicles_involved    -0.336081
+            police_reported    -0.240158
+                insured_age    -0.211607
+               policy_state    -0.164365
+                      month    -0.136163
+   incident_hour_of_the_day    -0.093012
+2026-05-06 23:04:14,302 - INFO - 
+======================================================================
+2026-05-06 23:04:14,304 - INFO - ======================================================================
+2026-05-06 23:04:14,304 - INFO - 
+Ready to use with Streamlit app!
+2026-05-06 23:04:14,304 - INFO - Run: python -m streamlit run app.py
